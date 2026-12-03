@@ -1,6 +1,6 @@
 import api from './axios';
 import ENDPOINTS from './endpoints';
-import { AuthResponse, CartMailBody, ChangeEmailBody, ChangePasswordBody, CategoriesListResponse, ContactMailBody, LoginBody, ProductByIdResponse, ProductsListResponse, RegisterBody, UpdateProfileBody, UserProfile } from './types/api-types';
+import { AuthResponse, ChangeEmailBody, ChangePasswordBody, CategoriesListResponse, ContactRequestBody, LoginBody, ProductByIdResponse, ProductsListResponse, QuoteBody, QuoteResponse, RegisterBody, UpdateProfileBody, UserProfile } from './types/api-types';
 
 
 export class Api {
@@ -78,24 +78,12 @@ export class Api {
         await api.delete(ENDPOINTS.PROFILE, { data: { currentPassword } });
     }
 
-    static async postMailContact(body: ContactMailBody): Promise<void> {
-        try {
-            await api.post(ENDPOINTS.POST_MAIL_CONTACT, body);
-        } catch (error) {
-            console.error('Error sending contact mail:', error);
-            throw error;
-        }
+    static async createContactRequest(body: ContactRequestBody): Promise<void> {
+        await api.post(ENDPOINTS.CONTACT_REQUESTS, body);
     }
 
-    static async postMailCart(body: CartMailBody): Promise<void> {
-        try {
-            await api.post(ENDPOINTS.POST_MAIL_CART, body);
-        } catch (error: any) {
-            console.error('Error sending cart mail:', error);
-            console.error('Response status:', error?.response?.status);
-            console.error('Response data:', JSON.stringify(error?.response?.data, null, 2));
-            console.error('Request body sent:', JSON.stringify(body, null, 2));
-            throw error;
-        }
+    static async createQuote(body: QuoteBody): Promise<QuoteResponse> {
+        const response = await api.post(ENDPOINTS.QUOTES, body);
+        return response.data;
     }
 }

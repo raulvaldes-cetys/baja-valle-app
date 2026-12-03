@@ -17,7 +17,8 @@ export default function Forms() {
     const [showSuccess, setShowSuccess] = useState(false);
     const { user } = useAuth();
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: ContactForm) => Api.postMailContact(data),
+        mutationFn: (data: ContactForm) =>
+            Api.createContactRequest({ firstName: data.nombre, lastName: data.apellido, email: data.correo, message: data.mensaje }),
     });
 
     return (
