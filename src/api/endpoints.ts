@@ -13,9 +13,9 @@ const Endpoints = {
     PROFILE_EMAIL: '/users/me/email',
     PROFILE_PASSWORD: '/users/me/password',
 
-    // mail service
-    POST_MAIL_CONTACT: '/mail/contact',
-    POST_MAIL_CART: '/mail/cart',
+    // solicitudes que se guardan y llegan al panel de admin
+    QUOTES: '/quotes',
+    CONTACT_REQUESTS: '/contact-requests',
 }
 
 export default Endpoints;

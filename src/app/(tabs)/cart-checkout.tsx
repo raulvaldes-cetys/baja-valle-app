@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import SuccessModal from "@/components/molecules/SuccessModal";
 import { useProductCart } from "@/contexts/ProductCartContext";
 import useZodForm from "@/hooks/use-zod-form";
-import { usePostMailCart } from "@/services/mutations/use-post-mail-cart";
+import { useCreateQuote } from "@/services/mutations/use-create-quote";
 import { router } from "expo-router";
 import { Controller } from "react-hook-form";
 import { useEffect, useState } from "react";
@@ -40,7 +40,7 @@ const TAB_BAR_HEIGHT = 80;
 
 export default function CartCheckoutScreen() {
   const { cartItems, clearCart } = useProductCart();
-  const { mutate, isPending } = usePostMailCart();
+  const { mutate, isPending } = useCreateQuote();
   const { control, handleSubmit, setValue, formState: { errors } } = useZodForm(schema);
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
@@ -56,13 +56,13 @@ export default function CartCheckoutScreen() {
   function onSubmit(data: CheckoutForm) {
     mutate(
       {
-        nombre: data.nombre,
-        apellido: data.apellido,
-        correo: data.correo,
-        ubicacion: data.ubicacion,
+        firstName: data.nombre,
+        lastName: data.apellido,
+        email: data.correo,
+        location: data.ubicacion,
         items: cartItems.map((item) => ({
-          nombre: item.name,
-          cantidad: item.Quantity ?? 1,
+          productId: item.id,
+          quantity: item.Quantity ?? 1,
         })),
       },
       {

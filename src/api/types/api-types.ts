@@ -31,24 +31,30 @@ export interface CategoryListItem {
   iconUrl: string;
 }
 
-export interface ContactMailBody {
-  nombre: string;
-  apellido: string;
-  correo: string;
-  mensaje: string;
+export interface ContactRequestBody {
+  firstName: string;
+  lastName: string;
+  email: string;
+  message: string;
 }
 
-export interface CartItem {
-  nombre: string;
-  cantidad: number;
+export interface QuoteItem {
+  productId: string;
+  quantity: number;
 }
 
-export interface CartMailBody {
-  nombre: string;
-  apellido: string;
-  correo: string;
-  ubicacion: string;
-  items: CartItem[];
+// El precio lo pone la API desde el catálogo
+export interface QuoteBody {
+  firstName: string;
+  lastName: string;
+  email: string;
+  location: string;
+  items: QuoteItem[];
+}
+
+export interface QuoteResponse {
+  folio: string;
+  subtotal: number;
 }
 
 export type UserRole = 'CLIENT' | 'ADMIN';
