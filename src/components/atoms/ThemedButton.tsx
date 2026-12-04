@@ -51,7 +51,7 @@ export function ThemedButton({ variant = "default", children, className, ...prop
     }
 
     return (
-        <TouchableOpacity className="items-center rounded-lg bg-blue-500 px-4 py-2" {...props}>
+        <TouchableOpacity className={`items-center rounded-lg py-2 ${className ?? "bg-blue-500 px-4"} ${props.disabled ? "opacity-50" : ""}`} {...props}>
             <ThemedText weight="bold" className="text-base text-white">
                 {children}
             </ThemedText>

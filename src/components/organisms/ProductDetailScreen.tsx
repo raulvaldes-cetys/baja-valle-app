@@ -19,11 +19,11 @@ interface ProductDetailScreenProps {
 export default function ProductDetailScreen({ product }: ProductDetailScreenProps) {
   const { addToCart } = useProductCart();
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
-  const { user } = useAuth();
+  const { user, showLogin } = useAuth();
 
   function handleFavoritePress() {
     if (!user) {
-      router.push("/login");
+      showLogin();
       return;
     }
     if (isFavorite(product.id)) {

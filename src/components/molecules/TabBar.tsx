@@ -16,7 +16,7 @@ const icons: Record<string, any> = {
 
 
 // Solo se muestran con una sesión iniciada
-const SIGNED_IN_ONLY = ["favorites", "profile"];
+const SIGNED_IN_ONLY = ["favorites"];
 
 type TabBarProps = {
     state: any;

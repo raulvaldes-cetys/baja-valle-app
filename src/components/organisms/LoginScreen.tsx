@@ -13,7 +13,7 @@ import { ContactField } from "../molecules/ContactField";
 import PhishingNotice from "../molecules/PhishingNotice";
 
 export default function LoginScreen() {
-    const { signIn } = useAuth();
+    const { signIn, continueAsGuest } = useAuth();
     const [error, setError] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -22,8 +22,6 @@ export default function LoginScreen() {
         setError(null);
         try {
             await signIn(values);
-            if (router.canGoBack()) router.back();
-            else router.replace("/(tabs)");
         } catch (e) {
             setError(getApiErrorMessage(e));
         } finally {
@@ -71,6 +69,9 @@ export default function LoginScreen() {
                     <View className="items-center">
                         <ThemedButton variant="ghost" onPress={() => router.replace("/register")}>
                             ¿No tienes cuenta? Crea una
+                        </ThemedButton>
+                        <ThemedButton variant="ghost" onPress={continueAsGuest}>
+                            Continuar como invitado
                         </ThemedButton>
                     </View>
                 </ScrollView>

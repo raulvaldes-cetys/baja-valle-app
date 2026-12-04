@@ -5,7 +5,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { AuthProvider } from '../contexts/AuthContext';
+import { AuthProvider, useAuth } from '../contexts/AuthContext';
 import { FavoritesProvider } from '../contexts/FavoritesContext';
 import { ProductCartProvider } from '../contexts/ProductCartContext';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -22,12 +22,6 @@ export default function RootLayout() {
     Montserrat_700Bold,
   });
 
-  useEffect(() => {
-    if (fontsLoaded || fontError) {
-      SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, fontError]);
-
   if (!fontsLoaded && !fontError) return null;
 
   return (
@@ -37,15 +31,35 @@ export default function RootLayout() {
           <FavoritesProvider>
             <ProductCartProvider>
               <StatusBar style="dark" />
-              <Stack screenOptions={{ headerShown: false }}>
-                <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="login" />
-              <Stack.Screen name="register" />
-              </Stack>
+              <RootNavigator />
             </ProductCartProvider>
           </FavoritesProvider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>
+  );
+}
+
+// Al abrir la app se muestra el login, salvo que haya sesión guardada o el usuario siga como invitado
+function RootNavigator() {
+  const { user, isGuest, isLoading } = useAuth();
+  const canBrowse = !!user || isGuest;
+
+  useEffect(() => {
+    if (!isLoading) SplashScreen.hideAsync();
+  }, [isLoading]);
+
+  if (isLoading) return null;
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={canBrowse}>
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!canBrowse}>
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
+      </Stack.Protected>
+    </Stack>
   );
 }
