@@ -32,7 +32,7 @@ export default function RegisterScreen() {
     return (
         <SafeAreaView className="flex-1 bg-[#512432]">
             <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
-                <ScrollView className="bg-[#F9F9F2]" keyboardShouldPersistTaps="handled" contentContainerClassName="px-6 py-8 gap-4">
+                <ScrollView className="bg-[#F9F9F2]" keyboardShouldPersistTaps="handled" contentContainerClassName="flex-grow justify-center px-6 py-8 gap-4">
                     <ThemedText weight="bold" className="text-2xl text-center tracking-widest text-[#512432]">CREAR CUENTA</ThemedText>
 
                     <Form schema={registerSchema} defaultValues={{ firstName: "", lastName: "", email: "", password: "" }} onSubmitSuccess={handleRegister}>
