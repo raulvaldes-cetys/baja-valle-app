@@ -22,8 +22,6 @@ export default function RegisterScreen() {
         setError(null);
         try {
             await signUp(values);
-            if (router.canGoBack()) router.back();
-            else router.replace("/(tabs)");
         } catch (e) {
             setError(getApiErrorMessage(e));
         } finally {

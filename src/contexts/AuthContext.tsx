@@ -8,6 +8,9 @@ import { clearTokens, getTokens, loadTokens, saveTokens } from "../lib/session-s
 interface AuthContextType {
   user: UserProfile | null;
   isLoading: boolean;
+  isGuest: boolean;
+  continueAsGuest: () => void;
+  showLogin: () => void;
   signIn: (body: LoginBody) => Promise<void>;
   signUp: (body: RegisterBody) => Promise<void>;
   signOut: () => Promise<void>;
@@ -23,6 +26,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isGuest, setIsGuest] = useState(false);
 
   useEffect(() => {
     setSessionExpiredHandler(() => setUser(null));
@@ -49,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function startSession({ user, accessToken, refreshToken }: AuthResponse) {
     await saveTokens({ accessToken, refreshToken });
+    setIsGuest(false);
     setUser(user);
   }
 
@@ -97,7 +102,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, signIn, signUp, signOut, updateProfile, changeEmail, changePassword, signOutEverywhere, deleteAccount }}>
+    <AuthContext.Provider value={{ user, isLoading, isGuest, continueAsGuest: () => setIsGuest(true), showLogin: () => setIsGuest(false), signIn, signUp, signOut, updateProfile, changeEmail, changePassword, signOutEverywhere, deleteAccount }}>
       {children}
     </AuthContext.Provider>
   );

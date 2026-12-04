@@ -27,7 +27,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="shoppingCart" options={{ title: 'shoppingCart' }} />
       <Tabs.Screen name="cart-checkout" options={{ href: null }} />
       <Tabs.Screen name="favorites" options={{ title: 'favorites', href: user ? undefined : null }} />
-      <Tabs.Screen name="profile" options={{ title: 'profile', href: user ? undefined : null }} />
+      <Tabs.Screen name="profile" options={{ title: 'profile' }} />
     </Tabs>
   );
 }

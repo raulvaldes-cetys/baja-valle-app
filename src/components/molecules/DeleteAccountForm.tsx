@@ -1,7 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import useSubmitMessage from "@/hooks/use-submit-message";
 import { deleteAccountSchema, type DeleteAccountForm } from "@/types/zod-schemas";
-import { router } from "expo-router";
 import { Controller } from "react-hook-form";
 import { Alert, View } from "react-native";
 import Form from "../atoms/Form";
@@ -24,7 +23,7 @@ export default function DeleteAccountFormSection() {
                     text: "Eliminar",
                     style: "destructive",
                     onPress: async () => {
-                        if (await run(() => deleteAccount(currentPassword))) router.navigate("/(tabs)");
+                        await run(() => deleteAccount(currentPassword));
                     },
                 },
             ],

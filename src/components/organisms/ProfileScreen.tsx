@@ -1,7 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import useSubmitMessage from "@/hooks/use-submit-message";
 import { profileSchema, type ProfileForm } from "@/types/zod-schemas";
-import { router } from "expo-router";
 import { ReactNode } from "react";
 import { Controller } from "react-hook-form";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
@@ -29,13 +28,8 @@ export default function ProfileScreen() {
     const profile = useSubmitMessage();
     const sessions = useSubmitMessage();
 
-    async function handleSignOut() {
-        await signOut();
-        router.navigate("/(tabs)");
-    }
-
     async function handleSignOutEverywhere() {
-        if (await sessions.run(signOutEverywhere)) router.navigate("/(tabs)");
+        await sessions.run(signOutEverywhere);
     }
 
     return (
@@ -92,7 +86,7 @@ export default function ProfileScreen() {
                     <Section title="SESIONES">
                         <FormMessage message={sessions.message} />
                         <View className="items-center gap-2">
-                            <ThemedButton variant="ghost" onPress={handleSignOut}>
+                            <ThemedButton variant="ghost" onPress={signOut}>
                                 Cerrar sesión
                             </ThemedButton>
                             <ThemedButton variant="ghost" onPress={handleSignOutEverywhere} disabled={sessions.isSubmitting}>
